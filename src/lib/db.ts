@@ -15,6 +15,106 @@ const STORAGE_TYPE =
     | 'kvrocks'
     | undefined) || 'localstorage';
 
+class LocalStorageServerFallback implements IStorage {
+  private adminConfig: AdminConfig | null = null;
+
+  async getPlayRecord(): Promise<PlayRecord | null> {
+    return null;
+  }
+
+  async setPlayRecord(): Promise<void> {
+    return;
+  }
+
+  async getAllPlayRecords(): Promise<{ [key: string]: PlayRecord }> {
+    return {};
+  }
+
+  async deletePlayRecord(): Promise<void> {
+    return;
+  }
+
+  async getFavorite(): Promise<Favorite | null> {
+    return null;
+  }
+
+  async setFavorite(): Promise<void> {
+    return;
+  }
+
+  async getAllFavorites(): Promise<{ [key: string]: Favorite }> {
+    return {};
+  }
+
+  async deleteFavorite(): Promise<void> {
+    return;
+  }
+
+  async registerUser(): Promise<void> {
+    return;
+  }
+
+  async verifyUser(): Promise<boolean> {
+    return false;
+  }
+
+  async checkUserExist(): Promise<boolean> {
+    return false;
+  }
+
+  async changePassword(): Promise<void> {
+    return;
+  }
+
+  async deleteUser(): Promise<void> {
+    return;
+  }
+
+  async getSearchHistory(): Promise<string[]> {
+    return [];
+  }
+
+  async addSearchHistory(): Promise<void> {
+    return;
+  }
+
+  async deleteSearchHistory(): Promise<void> {
+    return;
+  }
+
+  async getAllUsers(): Promise<string[]> {
+    return [];
+  }
+
+  async getAdminConfig(): Promise<AdminConfig | null> {
+    return this.adminConfig;
+  }
+
+  async setAdminConfig(config: AdminConfig): Promise<void> {
+    this.adminConfig = config;
+  }
+
+  async getSkipConfig(): Promise<SkipConfig | null> {
+    return null;
+  }
+
+  async setSkipConfig(): Promise<void> {
+    return;
+  }
+
+  async deleteSkipConfig(): Promise<void> {
+    return;
+  }
+
+  async getAllSkipConfigs(): Promise<{ [key: string]: SkipConfig }> {
+    return {};
+  }
+
+  async clearAllData(): Promise<void> {
+    this.adminConfig = null;
+  }
+}
+
 // 创建存储实例
 function createStorage(): IStorage {
   switch (STORAGE_TYPE) {
@@ -26,7 +126,7 @@ function createStorage(): IStorage {
       return new KvrocksStorage();
     case 'localstorage':
     default:
-      return null as unknown as IStorage;
+      return new LocalStorageServerFallback();
   }
 }
 
